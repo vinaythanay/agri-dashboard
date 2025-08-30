@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  api:
+    build: ./services/api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+  frontend:
+    build: ./frontend/dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE=http://host.docker.internal:8000
